@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   wordpress:
-    uses: aa71200/aa71200/.github/workflows/wordpress-fixture.yml@1ae4d0b4fb44767b9782190837627dd22a7ef654
+    uses: aa71200/aa71200/.github/workflows/wordpress-fixture.yml@b870d2eaf050c2559cb96b2c43929e0dd6b1c3ef
     with:
-      harness_ref: 1ae4d0b4fb44767b9782190837627dd22a7ef654
+      harness_ref: b870d2eaf050c2559cb96b2c43929e0dd6b1c3ef
       access_migration: true

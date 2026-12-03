@@ -16,8 +16,8 @@ $host_parts = explode( ':', getenv( 'ACP_TEST_DB_HOST' ), 2 );
 $db_user = getenv( 'ACP_TEST_DB_USER' ) ?: 'root';
 $db_password = getenv( 'ACP_TEST_DB_PASSWORD' ) ?: '';
 $admin = new mysqli( $host_parts[0], $db_user, $db_password, '', isset( $host_parts[1] ) ? (int) $host_parts[1] : 3306 );
-$db_name = 'codex_acp_storage_' . bin2hex( random_bytes( 8 ) );
-if ( ! preg_match( '/\Acodex_acp_storage_[a-f0-9]{16}\z/', $db_name ) ) { throw new RuntimeException( 'Unsafe test name.' ); }
+$db_name = 'dban_storage_test_' . bin2hex( random_bytes( 8 ) );
+if ( ! preg_match( '/\Adban_storage_test_[a-f0-9]{16}\z/', $db_name ) ) { throw new RuntimeException( 'Unsafe test name.' ); }
 $admin->query( 'CREATE DATABASE `' . $db_name . '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci' );
 register_shutdown_function( static function () use ( $admin, $db_name ) {
 	$admin->query( 'DROP DATABASE IF EXISTS `' . $db_name . '`' );
