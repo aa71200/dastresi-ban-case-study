@@ -54,11 +54,7 @@ class TimeHelper {
 		return wp_timezone();
 	}
 
-	/**
-	 * Get the saved source for effective time.
-	 *
-	 * @return string
-	 */
+	/** Fall back to site time if the saved source is unknown. */
 	public static function get_time_source() : string {
 		$source  = sanitize_key( get_option( 'ma_co_acp_time_source', 'site' ) );
 		$allowed = [ 'site', 'custom', 'timezone', 'offset' ];
@@ -66,11 +62,7 @@ class TimeHelper {
 		return in_array( $source, $allowed, true ) ? $source : 'site';
 	}
 
-	/**
-	 * Get current time in the effective timezone.
-	 *
-	 * @return \DateTimeImmutable
-	 */
+	/** Use the effective timezone and advance the custom clock when selected. */
 	public static function get_now() : \DateTimeImmutable {
 		if ( 'custom' === self::get_time_source() ) {
 			return self::get_custom_now();
@@ -88,11 +80,7 @@ class TimeHelper {
 		return (bool) absint( get_option( self::APPLY_TO_WC_VALIDITY_OPTION, 1 ) );
 	}
 
-	/**
-	 * Get the timestamp used for WooCommerce product-purchase validity checks.
-	 *
-	 * @return int
-	 */
+	/** Use system time when effective time is disabled for WooCommerce. */
 	public static function get_wc_validity_now_timestamp() : int {
 		if ( self::applies_to_wc_validity() ) {
 			return self::get_now()->getTimestamp();
@@ -101,14 +89,7 @@ class TimeHelper {
 		return time();
 	}
 
-	/**
-	 * Get the moving custom time selected by the admin.
-	 *
-	 * The saved value is a simple HH:MM time. From the moment it is saved,
-	 * elapsed real seconds are added so schedule calculations keep moving.
-	 *
-	 * @return \DateTimeImmutable
-	 */
+	/** Advance the saved HH:MM value by the seconds elapsed since it was set. */
 	private static function get_custom_now() : \DateTimeImmutable {
 		$timezone     = self::get_timezone();
 		$custom_value = self::normalize_time( sanitize_text_field( get_option( 'ma_co_acp_custom_time_value', '' ) ) );
@@ -315,10 +296,9 @@ class TimeHelper {
 	}
 
 	/**
-	 * Get Persian weekday label.
+	 * Keep the supplied weekday key when no Persian label is available.
 	 *
 	 * @param string $day Weekday key.
-	 * @return string
 	 */
 	public static function get_persian_day( string $day ) : string {
 		$days = self::get_all_days();
@@ -328,10 +308,9 @@ class TimeHelper {
 	}
 
 	/**
-	 * Get previous weekday key.
+	 * Treat unknown weekday keys as their lowercase equivalents.
 	 *
 	 * @param string $day Weekday key.
-	 * @return string
 	 */
 	public static function get_previous_day( string $day ) : string {
 		$map = [

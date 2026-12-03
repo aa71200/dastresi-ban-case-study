@@ -419,11 +419,7 @@ class DatabaseManager {
 		return $this->sessions_table;
 	}
 
-	/**
-	 * Get the shortcode locks table name.
-	 *
-	 * @return string
-	 */
+	/** Table used for shortcode locks. */
 	public function get_shortcode_locks_table(): string {
 		return $this->shortcode_locks_table;
 	}
