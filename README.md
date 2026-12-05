@@ -1,5 +1,7 @@
 # Dastresi-Ban
 
+[![Portfolio checks](https://github.com/aa71200/dastresi-ban-case-study/actions/workflows/checks.yml/badge.svg)](https://github.com/aa71200/dastresi-ban-case-study/actions/workflows/checks.yml)
+
 A 30-day workshop pass starts with a qualifying WooCommerce order. Dastresi-Ban, a commercial WordPress plugin by Amirhossein · CodexaWP, checks that purchase before serving the lesson and expires access at the configured time.
 
 [Product listing on RTL Theme](https://www.rtl-theme.com/dastresiban-wordpress-plugin/) · [English case study (PDF)](docs/Dastresi-Ban-WooCommerce-Case-Study.pdf)
